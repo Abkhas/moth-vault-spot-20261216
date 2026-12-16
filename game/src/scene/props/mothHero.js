@@ -1,5 +1,8 @@
 // The great specimen moth — layered wings, eyespots, gold band, fuzzy thorax.
 // Mutations: eyespot count/hue, wing band/edge, body bands/crest.
+// The Pin-Keeper's gold is one ink across band, eyespots and body bands, so a
+// re-pinned copy that loses it anywhere reads as the same single slip.
+const PIN_GOLD = '#e9cd82';
 export function drawMothHero(ctx, pal, mut) {
   const cx = 228, cy = 212;
   ctx.save();
@@ -51,7 +54,7 @@ export function drawMothHero(ctx, pal, mut) {
     }
     // gold band (mutation: lifted away)
     if (mut !== 'wing-band') {
-      ctx.strokeStyle = '#e9cd82'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+      ctx.strokeStyle = PIN_GOLD; ctx.lineWidth = 9; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(cx + s * 26, cy + 62);
       ctx.quadraticCurveTo(cx + s * 78, cy + 52, cx + s * 112, cy + 76); ctx.stroke();
       ctx.strokeStyle = 'rgba(90,60,20,.6)'; ctx.lineWidth = 1.5;
@@ -64,7 +67,7 @@ export function drawMothHero(ctx, pal, mut) {
     for (let i = 0; i < eyes; i++) {
       const [dx, dy, r] = spots[i];
       ctx.beginPath(); ctx.arc(cx + s * dx, cy + dy, r, 0, 7);
-      ctx.fillStyle = mut === 'eyespot-hue' ? '#8a5fc0' : '#e9cd82'; ctx.fill();
+      ctx.fillStyle = mut === 'eyespot-hue' ? '#8a5fc0' : PIN_GOLD; ctx.fill();
       ctx.beginPath(); ctx.arc(cx + s * dx, cy + dy, r * .66, 0, 7);
       ctx.fillStyle = pal.wingDeep; ctx.fill();
       ctx.beginPath(); ctx.arc(cx + s * dx, cy + dy, r * .34, 0, 7);
